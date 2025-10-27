@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEE5 Subscription Plans</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .subscription-page {
+            min-height: 100vh;
+            background: var(--bg-dark);
+            padding-top: 80px;
+        }
+
+        .subscription-header {
+            background: linear-gradient(135deg, #1a0f2e 0%, #2d1b4e 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 2px solid rgba(142, 68, 173, 0.3);
+        }
+
+        .subscription-header h1 {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subscription-header p {
+            font-size: 18px;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .premium-features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-white);
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--purple-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .subscription-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .plan-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 50px;
+        }
+
+        .toggle-btn {
+            padding: 12px 30px;
+            border: 2px solid var(--purple-primary);
+            background: transparent;
+            color: var(--text-white);
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .toggle-btn.active {
+            background: var(--purple-primary);
+        }
+
+        .toggle-btn .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .plan-card {
+            background: var(--bg-card);
+            border: 2px solid rgba(142, 68, 173, 0.3);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--purple-primary);
+            box-shadow: 0 15px 40px rgba(142, 68, 173, 0.3);
+        }
+
+        .plan-card.best-value {
+            border-color: var(--purple-primary);
+            background: linear-gradient(135deg, rgba(142, 68, 173, 0.1) 0%, rgba(233, 30, 99, 0.1) 100%);
+        }
+
+        .best-value-badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            padding: 5px 40px;
+            font-size: 12px;
+            font-weight: 700;
+            transform: rotate(45deg);
+            text-transform: uppercase;
+        }
+
+        .plan-header {
+            margin-bottom: 25px;
+        }
+
+        .plan-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--purple-primary), var(--pink-accent));
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .plan-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-white);
+        }
+
+        .plan-description {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .plan-price {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .price-currency {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .price-amount {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--text-white);
+        }
+
+        .price-original {
+            font-size: 20px;
+            color: var(--text-gray);
+            text-decoration: line-through;
+        }
+
+        .price-period {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .plan-features li {
+            padding: 10px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-gray);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-check {
+            color: #4CAF50;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .subscribe-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--purple-primary), var(--pink-accent));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subscribe-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(142, 68, 173, 0.5);
+        }
+
+        .discount-banner {
+            background: linear-gradient(135deg, rgba(142, 68, 173, 0.2) 0%, rgba(233, 30, 99, 0.2) 100%);
+            border: 1px solid rgba(142, 68, 173, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .discount-icon {
+            font-size: 24px;
+        }
+
+        .discount-text {
+            font-size: 16px;
+            color: var(--text-white);
+            font-weight: 600;
+        }
+
+        .promo-section {
+            background: linear-gradient(135deg, #1a0f2e 0%, #2d1b4e 100%);
+            border-radius: 16px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .promo-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(142, 68, 173, 0.3) 0%, rgba(233, 30, 99, 0.3) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        .promo-content h2 {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: var(--text-white);
+        }
+
+        .promo-content p {
+            font-size: 16px;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .back-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1001;
+        }
+
+        .back-home:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 992px) {
+            .promo-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .promo-image {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .subscription-header h1 {
+                font-size: 32px;
+            }
+
+            .subscription-header p {
+                font-size: 16px;
+            }
+
+            .premium-features {
+                gap: 20px;
+            }
+
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .promo-content h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .subscription-header {
+                padding: 40px 15px;
+            }
+
+            .subscription-header h1 {
+                font-size: 26px;
+            }
+
+            .plan-toggle {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .toggle-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-home">← Back to Home</a>
+
+    <div class="subscription-page">
+        <div class="subscription-header">
+            <h1>4500+ Hours of Premium Content - Now in Your Language!</h1>
+            <p>Unlimited entertainment with exclusive movies, web series, TV shows, and live TV</p>
+            
+            <div class="premium-features">
+                <div class="feature-item">
+                    <div class="feature-icon">4K</div>
+                    <span>4K Quality</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎬</div>
+                    <span>Dolby Audio</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <span>2 Devices</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>With Ads</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="subscription-content">
+            <div class="plan-toggle">
+                <button class="toggle-btn">1 Month</button>
+                <button class="toggle-btn active">
+                    1 Year
+                    <span class="badge">UPTO 50% OFF</span>
+                </button>
+            </div>
+
+            <div class="discount-banner">
+                <span class="discount-icon">💳</span>
+                <span class="discount-text">Enjoy an additional 10% discount with credit card payments!</span>
+            </div>
+
+            <div class="plans-grid">
+                <div class="plan-card best-value">
+                    <div class="best-value-badge">Best Value</div>
+                    <div class="plan-header">
+                        <div class="plan-badge">Premium</div>
+                        <h3 class="plan-name">All Languages</h3>
+                        <p class="plan-description">Access content in all available languages</p>
+                    </div>
+                    <div class="plan-price">
+                        <span class="price-currency">₹</span>
+                        <span class="price-amount">399</span>
+                        <span class="price-original">₹ 299</span>
+                    </div>
+                    <p class="price-period">Per year • Billed annually</p>
+                    <ul class="plan-features">
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>Access to all premium content</span>
+                        </li>
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>Watch on 2 devices simultaneously</span>
+                        </li>
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>4K Ultra HD quality</span>
+                        </li>
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>Dolby 5.1 surround sound</span>
+                        </li>
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>Download and watch offline</span>
+                        </li>
+                    </ul>
+                    <button class="subscribe-btn">Pay ₹ 399</button>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-badge">Popular</div>
+                        <h3 class="plan-name">Hindi + Punjabi + Bhojpuri</h3>
+                        <p class="plan-description">Perfect for North Indian content lovers</p>
+                    </div>
+                    <div class="plan-price">
+                        <span class="price-currency">₹</span>
+                        <span class="price-amount">265</span>
+                        <span class="price-original">₹ 199</span>
+                    </div>
+                    <p class="price-period">Per year • Billed annually</p>
+                    <ul class="plan-features">
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>Hindi, Punjabi & Bhojpuri content</span>
+                        </li>
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>Watch on 2 devices simultaneously</span>
+                        </li>
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>Full HD quality</span>
+                        </li>
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>Dolby audio support</span>
+                        </li>
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>Download and watch offline</span>
+                        </li>
+                    </ul>
+                    <button class="subscribe-btn">Pay ₹ 265</button>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-badge">Regional</div>
+                        <h3 class="plan-name">Marathi + Gujarati</h3>
+                        <p class="plan-description">Best for regional entertainment</p>
+                    </div>
+                    <div class="plan-price">
+                        <span class="price-currency">₹</span>
+                        <span class="price-amount">132</span>
+                        <span class="price-original">₹ 99</span>
+                    </div>
+                    <p class="price-period">Per year • Billed annually</p>
+                    <ul class="plan-features">
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>Marathi & Gujarati content</span>
+                        </li>
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>Watch on 2 devices simultaneously</span>
+                        </li>
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>HD quality streaming</span>
+                        </li>
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>Standard audio quality</span>
+                        </li>
+                        <li>
+                            <span class="feature-check">✓</span>
+                            <span>Download and watch offline</span>
+                        </li>
+                    </ul>
+                    <button class="subscribe-btn">Pay ₹ 132</button>
+                </div>
+            </div>
+
+            <div class="promo-section">
+                <div class="promo-image">
+                    🎬
+                </div>
+                <div class="promo-content">
+                    <h2>Best value for you - Subscribe to All Language Pack!</h2>
+                    <p>Get unlimited access to 4500+ hours of premium content including blockbuster movies, exclusive web series, live TV channels, and much more. Watch on multiple devices with stunning 4K quality and Dolby surround sound.</p>
+                    <button class="subscribe-btn" style="max-width: 300px;">Subscribe Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
